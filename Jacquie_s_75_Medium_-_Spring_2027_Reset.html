@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jacquie's 75 Medium - Spring 2027 Reset</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="75 Medium" />
+  <meta name="theme-color" content="#140f0c" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%231e1611'/%3E%3Crect x='10' y='10' width='160' height='160' rx='30' fill='none' stroke='%23d4af37' stroke-width='3'/%3E%3Ctext x='90' y='98' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='54' fill='%23d4af37'%3E75%3C/text%3E%3Ctext x='90' y='132' text-anchor='middle' font-family='sans-serif' letter-spacing='4' font-size='14' fill='%23f5efe6'%3EMEDIUM%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg-primary: #140f0c;
+      --bg-secondary: #1e1611;
+      --bg-card: #241b15;
+      --bg-card-hover: #2c211a;
+      --bg-elevated: #31251d;
+      --gold: #d4af37;
+      --gold-light: #e8c966;
+      --gold-dim: rgba(212, 175, 55, 0.25);
+      --gold-border: rgba(212, 175, 55, 0.35);
+      --terracotta: #b85d3b;
+      --olive: #687343;
+      --olive-bright: #8a9958;
+      --cream: #f5efe6;
+      --cream-muted: #c8bcae;
+      --cream-faint: #8e8275;
+      --border-subtle: rgba(245, 239, 230, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.45);
+      --font-display: Georgia, "Times New Roman", Times, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(184, 93, 59, 0.09), transparent 45%);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 16px 64px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--gold-border);
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 820px) {
+      .header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--gold-light);
+      font-size: 15px;
+      margin-top: 3px;
+    }
+
+    /* Day Navigation */
+    .day-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .nav-btn {
+      background: var(--bg-elevated);
+      color: var(--cream);
+      border: 1px solid var(--border-subtle);
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, border-color 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .day-picker-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 145px;
+    }
+
+    .day-select {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--gold-light);
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .day-select option {
+      background: var(--bg-secondary);
+      color: var(--cream);
+    }
+
+    .date-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cream-muted);
+    }
+
+    .today-pill {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 720px) {
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-number.olive {
+      color: var(--olive-bright);
+    }
+
+    .stat-number.cream {
+      color: var(--cream);
+    }
+
+    .stat-unit {
+      font-size: 13px;
+      color: var(--cream-muted);
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--cream-faint);
+      margin-top: 8px;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--terracotta), var(--gold));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .ring-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 58px;
+      height: 58px;
+    }
+
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 58px;
+      height: 58px;
+    }
+
+    .ring-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .check-all-link {
+      display: inline-block;
+      margin-top: 8px;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 0;
+      cursor: pointer;
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1.35fr 0.95fr;
+        align-items: start;
+      }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--cream-faint);
+      margin-top: 2px;
+    }
+
+    .badge-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-pill.done {
+      background: rgba(104, 115, 67, 0.25);
+      border-color: var(--olive-bright);
+      color: #c5d68d;
+    }
+
+    /* Checklist Rules */
+    .rule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+      user-select: none;
+    }
+
+    .rule-item:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--gold-border);
+    }
+
+    .rule-item.checked {
+      background: rgba(104, 115, 67, 0.14);
+      border-color: rgba(138, 153, 88, 0.45);
+    }
+
+    .checkbox-box {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--gold-border);
+      background: var(--bg-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      transition: all 0.18s ease;
+    }
+
+    .rule-item.checked .checkbox-box {
+      background: var(--olive);
+      border-color: var(--olive-bright);
+    }
+
+    .checkmark-svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--cream);
+      stroke-width: 3;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.18s ease;
+    }
+
+    .rule-item.checked .checkmark-svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .rule-text-wrap {
+      flex: 1;
+    }
+
+    .rule-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--cream);
+      transition: color 0.18s ease;
+    }
+
+    .rule-item.checked .rule-title {
+      color: var(--cream-muted);
+      text-decoration: line-through;
+      text-decoration-color: rgba(212, 175, 55, 0.55);
+    }
+
+    .rule-detail {
+      font-size: 12.5px;
+      color: var(--cream-faint);
+      margin-top: 2px;
+    }
+
+    /* 75-Day Ledger Heatmap */
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--cream-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 420px) {
+      .heatmap-grid {
+        grid-template-columns: repeat(8, 1fr);
+      }
+    }
+
+    .tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--cream-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, border-color 0.2s ease;
+    }
+
+    .tile:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .tile.partial {
+      background: var(--gold-dim);
+      border-color: rgba(212, 175, 55, 0.55);
+      color: var(--gold-light);
+    }
+
+    .tile.complete {
+      background: var(--olive);
+      border-color: var(--olive-bright);
+      color: var(--cream);
+    }
+
+    .tile.selected {
+      box-shadow: 0 0 0 2px var(--gold);
+      border-color: var(--gold-light);
+    }
+
+    .tile.has-journal::after {
+      content: "";
+      position: absolute;
+      bottom: 3px;
+      right: 3px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold-light);
+    }
+
+    /* Journal */
+    .prompt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .prompt-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .prompt-chip:hover {
+      background: rgba(212, 175, 55, 0.18);
+    }
+
+    .journal-textarea {
+      width: 100%;
+      min-height: 145px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.55;
+      padding: 13px 14px;
+      resize: vertical;
+    }
+
+    .journal-textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .journal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--cream-faint);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #b89124);
+      color: #140f0c;
+      border: none;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: var(--bg-elevated);
+      color: var(--cream);
+      border: 1px solid var(--gold-border);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .btn-danger {
+      background: rgba(184, 93, 59, 0.15);
+      color: #f09c7d;
+      border: 1px solid rgba(184, 93, 59, 0.45);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold);
+      color: var(--cream);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 7, 5, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 950;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      width: 100%;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .modal-body {
+      overflow-y: auto;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .archive-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+
+    .archive-item:hover {
+      border-color: var(--gold);
+    }
+
+    .archive-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .archive-text {
+      font-size: 13.5px;
+      color: var(--cream-muted);
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header & Day Selector -->
+    <header class="header">
+      <div>
+        <div class="eyebrow">JAN 1 - MAR 16, 2027 &bull; 75 DAYS</div>
+        <h1 class="title">Jacquie's 75 Medium</h1>
+        <p class="subtitle">Spring 2027 Reset</p>
+      </div>
+
+      <div class="day-nav">
+        <button type="button" id="prev-day-btn" class="nav-btn" aria-label="Previous day">&lsaquo;</button>
+        <div class="day-picker-wrap">
+          <select id="day-select" class="day-select" aria-label="Select challenge day"></select>
+          <span id="date-label" class="date-label">FRI, JAN 1, 2027</span>
+        </div>
+        <button type="button" id="next-day-btn" class="nav-btn" aria-label="Next day">&rsaquo;</button>
+        <button type="button" id="today-btn" class="today-pill">Day 1</button>
+      </div>
+    </header>
+
+    <!-- Stats Row -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Current Streak</div>
+        <div class="stat-row">
+          <span id="streak-count" class="stat-number">0</span>
+          <span class="stat-unit">consecutive days</span>
+        </div>
+        <div id="best-streak" class="stat-sub">Best streak: 0 days (100% rules met)</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Challenge Mastery</div>
+        <div class="stat-row">
+          <span id="mastered-count" class="stat-number cream">0</span>
+          <span class="stat-unit">/ 75 days complete</span>
+        </div>
+        <div class="progress-track">
+          <div id="mastery-bar" class="progress-fill"></div>
+        </div>
+        <div id="mastery-pct" class="stat-sub">0% of 75 days completed</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="ring-row">
+          <div>
+            <div id="day-checklist-label" class="stat-label">Day 1 Checklist</div>
+            <div class="stat-row">
+              <span id="day-done-count" class="stat-number olive">0</span>
+              <span class="stat-unit">/ 13 rules</span>
+            </div>
+            <button type="button" id="check-all-btn" class="check-all-link">Check All 13 Rules</button>
+          </div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 60 60">
+              <circle cx="30" cy="30" r="24" stroke="rgba(255,255,255,0.08)" stroke-width="5" fill="none"></circle>
+              <circle id="ring-circle" cx="30" cy="30" r="24" stroke="#8a9958" stroke-width="5" stroke-linecap="round" fill="none" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
+            </svg>
+            <div id="ring-pct" class="ring-text">0%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Content -->
+    <main class="main-grid">
+      <!-- Left Column: All 4 Rule Pillars -->
+      <div class="stack">
+        <!-- Pillar 1: Nutrition & Hydration -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Nutrition &amp; Hydration</h2>
+              <p class="card-sub">Fueling body composition and steady energy</p>
+            </div>
+            <span id="badge-nutrition" class="badge-pill">0/5</span>
+          </div>
+          <div id="list-nutrition" class="rule-list"></div>
+        </section>
+
+        <!-- Pillar 2: Movement & Recovery -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Movement &amp; Recovery</h2>
+              <p class="card-sub">Strength, swimming, and deep restoration</p>
+            </div>
+            <span id="badge-movement" class="badge-pill">0/2</span>
+          </div>
+          <div id="list-movement" class="rule-list"></div>
+        </section>
+
+        <!-- Pillar 3: Creative & Work -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Creative &amp; Work</h2>
+              <p class="card-sub">Focused progress with clean evening boundaries</p>
+            </div>
+            <span id="badge-creative" class="badge-pill">0/2</span>
+          </div>
+          <div id="list-creative" class="rule-list"></div>
+        </section>
+
+        <!-- Pillar 4: Mindset & Space -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Mindset &amp; Space</h2>
+              <p class="card-sub">Clarity, reflection, and daily accountability</p>
+            </div>
+            <span id="badge-mindset" class="badge-pill">0/4</span>
+          </div>
+          <div id="list-mindset" class="rule-list"></div>
+        </section>
+      </div>
+
+      <!-- Right Column: 75-Day Ledger, Journal & Backup -->
+      <div class="stack">
+        <!-- 75-Day Ledger -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">75-Day Ledger</h2>
+              <p class="card-sub">Tap any day (1-75) to view or edit</p>
+            </div>
+            <div class="legend">
+              <span class="legend-item"><span class="swatch" style="background:var(--gold-dim); border:1px solid rgba(212,175,55,0.55);"></span>Partial</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--olive); border:1px solid var(--olive-bright);"></span>100%</span>
+            </div>
+          </div>
+          <div id="heatmap-grid" class="heatmap-grid"></div>
+        </section>
+
+        <!-- Daily Journal -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Daily Journal</h2>
+              <p id="journal-sub" class="card-sub">Day 1 reflections, wins, and energy check</p>
+            </div>
+            <button type="button" id="open-archive-btn" class="btn-outline">Archive</button>
+          </div>
+
+          <div class="prompt-row">
+            <button type="button" class="prompt-chip" data-prompt="Grateful for: ">+ Grateful for</button>
+            <button type="button" class="prompt-chip" data-prompt="Today's win: ">+ Today's win</button>
+            <button type="button" class="prompt-chip" data-prompt="Mindset & energy: ">+ Mindset</button>
+            <button type="button" class="prompt-chip" data-prompt="Workout / shift note: ">+ Workout / shift</button>
+          </div>
+
+          <textarea id="journal-input" class="journal-textarea" placeholder="Write your daily journal entry here... Auto-saves on this device."></textarea>
+
+          <div class="journal-footer">
+            <span id="word-count">0 words &bull; Auto-saved</span>
+            <button type="button" id="mark-journal-btn" class="btn-gold">Mark Journal Done</button>
+          </div>
+        </section>
+
+        <!-- Data Backup & Restore -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Home Screen App &amp; Backup</h2>
+              <p class="card-sub">Copy your offline Safari link or save a backup</p>
+            </div>
+          </div>
+          <div class="tools-row">
+            <button type="button" id="copy-app-link-btn" class="btn-gold">Copy Safari App Link</button>
+            <button type="button" id="export-json-btn" class="btn-outline">Export JSON</button>
+            <button type="button" id="export-csv-btn" class="btn-outline">Export CSV</button>
+            <button type="button" id="import-json-btn" class="btn-outline">Restore JSON</button>
+            <button type="button" id="reset-day-btn" class="btn-danger">Reset Day</button>
+            <input type="file" id="import-file-input" accept=".json,application/json" style="display:none;" />
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Journal Archive Modal -->
+  <div id="archive-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="archive-title">
+    <div class="modal-box">
+      <div class="card-header" style="margin-bottom:0;">
+        <div>
+          <h3 id="archive-title" class="card-title">Journal Archive</h3>
+          <p class="card-sub">Tap any entry to jump to that day</p>
+        </div>
+        <button type="button" id="close-archive-btn" class="btn-outline">Close</button>
+      </div>
+      <div id="archive-list" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'jacquie_75_medium_v2';
+      const TOTAL_DAYS = 75;
+      const START_YEAR = 2027;
+      const START_MONTH = 0; // January
+      const START_DAY = 1;
+
+      const RULES = [
+        // Nutrition & Hydration (5)
+        { id: 'calories', pillar: 'nutrition', title: '1,800 calories daily', detail: 'Tracked consistently in MyFitnessPal' },
+        { id: 'protein', pillar: 'nutrition', title: '140g+ protein every day', detail: 'Prioritize lean protein at every meal' },
+        { id: 'water', pillar: 'nutrition', title: '3L (100 oz) of water daily', detail: 'Steady hydration across the day' },
+        { id: 'alcohol', pillar: 'nutrition', title: 'Zero alcohol for all 75 days', detail: 'Complete 75-day commitment' },
+        { id: 'vitamins', pillar: 'nutrition', title: 'Daily vitamins', detail: 'Take daily supplements on schedule' },
+
+        // Movement & Recovery (2)
+        { id: 'workout', pillar: 'movement', title: 'One 45-min workout daily', detail: 'Lifting, swimming, or recovery walk on heavy shift days' },
+        { id: 'sleep', pillar: 'movement', title: '7.5+ hours of sleep', detail: 'Stick to evening wind-down schedule' },
+
+        // Creative & Work (2)
+        { id: 'creative', pillar: 'creative', title: '45 mins focused creative or career work', detail: 'Deep, distraction-free creative or portfolio session' },
+        { id: 'cutoff', pillar: 'creative', title: 'Hard evening cutoff on work messages', detail: 'Disconnect from work notifications to protect rest' },
+
+        // Mindset & Space (4)
+        { id: 'read', pillar: 'mindset', title: 'Read 10 pages of a book daily', detail: 'Non-fiction or personal growth reading on Kobo' },
+        { id: 'journal', pillar: 'mindset', title: 'Write daily journal entry', detail: 'Reflect on wins, gratitude, and daily mindset' },
+        { id: 'tidy', pillar: 'mindset', title: '15-min tidy before bed', detail: 'Reset living space for a calm morning' },
+        { id: 'checkin', pillar: 'mindset', title: 'Daily check-in (scale or progress photo)', detail: 'Morning weigh-in or weekly progress photo' }
+      ];
+
+      let state = {
+        currentDay: 1,
+        days: {}
+      };
+
+      function getEmptyDay() {
+        return { checks: {}, journal: '' };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state.currentDay = Math.min(TOTAL_DAYS, Math.max(1, Number(parsed.currentDay) || 1));
+              state.days = parsed.days && typeof parsed.days === 'object' ? parsed.days : {};
+            }
+          }
+        } catch (err) {
+          console.warn('Could not load saved state:', err);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('Could not save state:', err);
+        }
+      }
+
+      function getDayData(dayNum) {
+        if (!state.days[dayNum]) {
+          state.days[dayNum] = getEmptyDay();
+        }
+        return state.days[dayNum];
+      }
+
+      function formatDateForDay(dayNum) {
+        const d = new Date(START_YEAR, START_MONTH, START_DAY + (dayNum - 1));
+        return d.toLocaleDateString('en-US', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        }).toUpperCase();
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          el.classList.remove('show');
+        }, 2500);
+      }
+
+      function initDaySelector() {
+        const select = document.getElementById('day-select');
+        if (!select) return;
+        select.innerHTML = '';
+        for (let i = 1; i <= TOTAL_DAYS; i++) {
+          const opt = document.createElement('option');
+          opt.value = String(i);
+          opt.textContent = 'Day ' + i;
+          select.appendChild(opt);
+        }
+      }
+
+      function countCheckedForDay(dayNum) {
+        const dayData = getDayData(dayNum);
+        let count = 0;
+        for (const r of RULES) {
+          if (dayData.checks[r.id]) count++;
+        }
+        return count;
+      }
+
+      function computeStreaks() {
+        let mastered = 0;
+        let currentStreak = 0;
+        let bestStreak = 0;
+        let running = 0;
+
+        for (let i = 1; i <= TOTAL_DAYS; i++) {
+          const done = countCheckedForDay(i) === RULES.length;
+          if (done) {
+            mastered++;
+            running++;
+            if (running > bestStreak) bestStreak = running;
+          } else {
+            running = 0;
+          }
+        }
+
+        let pointer = state.currentDay;
+        if (countCheckedForDay(pointer) < RULES.length && pointer > 1) {
+          pointer = pointer - 1;
+        }
+        while (pointer >= 1 && countCheckedForDay(pointer) === RULES.length) {
+          currentStreak++;
+          pointer--;
+        }
+
+        return { mastered, currentStreak, bestStreak };
+      }
+
+      function renderHeaderAndStats() {
+        const day = state.currentDay;
+        const select = document.getElementById('day-select');
+        const dateLabel = document.getElementById('date-label');
+        const prevBtn = document.getElementById('prev-day-btn');
+        const nextBtn = document.getElementById('next-day-btn');
+        const todayBtn = document.getElementById('today-btn');
+
+        if (select) select.value = String(day);
+        if (dateLabel) dateLabel.textContent = formatDateForDay(day);
+        if (prevBtn) prevBtn.disabled = day <= 1;
+        if (nextBtn) nextBtn.disabled = day >= TOTAL_DAYS;
+
+        const now = new Date();
+        const start = new Date(START_YEAR, START_MONTH, START_DAY);
+        const diffDays = Math.floor((now - start) / 86400000) + 1;
+        const targetToday = diffDays >= 1 && diffDays <= TOTAL_DAYS ? diffDays : 1;
+        if (todayBtn) {
+          todayBtn.textContent = 'Day ' + targetToday;
+          todayBtn.dataset.targetDay = String(targetToday);
+        }
+
+        const { mastered, currentStreak, bestStreak } = computeStreaks();
+        const streakEl = document.getElementById('streak-count');
+        const bestEl = document.getElementById('best-streak');
+        const masteredEl = document.getElementById('mastered-count');
+        const masteryBar = document.getElementById('mastery-bar');
+        const masteryPctEl = document.getElementById('mastery-pct');
+
+        if (streakEl) streakEl.textContent = String(currentStreak);
+        if (bestEl) bestEl.textContent = `Best streak: ${bestStreak} days (100% rules met)`;
+        if (masteredEl) masteredEl.textContent = String(mastered);
+
+        const masteryPct = Math.round((mastered / TOTAL_DAYS) * 100);
+        if (masteryBar) masteryBar.style.width = masteryPct + '%';
+        if (masteryPctEl) masteryPctEl.textContent = `${masteryPct}% of 75 days completed`;
+
+        const dayDone = countCheckedForDay(day);
+        const totalRules = RULES.length;
+        const dayPct = Math.round((dayDone / totalRules) * 100);
+
+        const checklistLabel = document.getElementById('day-checklist-label');
+        const dayDoneEl = document.getElementById('day-done-count');
+        const ringPctEl = document.getElementById('ring-pct');
+        const ringCircle = document.getElementById('ring-circle');
+        const checkAllBtn = document.getElementById('check-all-btn');
+
+        if (checklistLabel) checklistLabel.textContent = `Day ${day} Checklist`;
+        if (dayDoneEl) dayDoneEl.textContent = String(dayDone);
+        if (ringPctEl) ringPctEl.textContent = dayPct + '%';
+        if (ringCircle) {
+          const circumference = 150.8;
+          ringCircle.style.strokeDashoffset = String(circumference - (circumference * dayPct) / 100);
+        }
+        if (checkAllBtn) {
+          checkAllBtn.textContent = dayDone === totalRules ? 'Uncheck All 13 Rules' : 'Check All 13 Rules';
+        }
+      }
+
+      function renderRules() {
+        const dayData = getDayData(state.currentDay);
+        const pillars = ['nutrition', 'movement', 'creative', 'mindset'];
+
+        pillars.forEach((pillar) => {
+          const container = document.getElementById('list-' + pillar);
+          const badge = document.getElementById('badge-' + pillar);
+          if (!container) return;
+
+          const pillarRules = RULES.filter((r) => r.pillar === pillar);
+          let doneCount = 0;
+          container.innerHTML = '';
+
+          pillarRules.forEach((rule) => {
+            const isChecked = Boolean(dayData.checks[rule.id]);
+            if (isChecked) doneCount++;
+
+            const item = document.createElement('div');
+            item.className = 'rule-item' + (isChecked ? ' checked' : '');
+            item.setAttribute('role', 'checkbox');
+            item.setAttribute('aria-checked', String(isChecked));
+            item.tabIndex = 0;
+
+            item.innerHTML = `
+              <span class="checkbox-box">
+                <svg class="checkmark-svg" viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <div class="rule-text-wrap">
+                <div class="rule-title">${rule.title}</div>
+                <div class="rule-detail">${rule.detail}</div>
+              </div>
+            `;
+
+            const toggle = () => {
+              dayData.checks[rule.id] = !dayData.checks[rule.id];
+              saveState();
+              renderAll();
+              if (countCheckedForDay(state.currentDay) === RULES.length) {
+                showToast(`Day ${state.currentDay} complete! All 13 rules met.`);
+              }
+            };
+
+            item.addEventListener('click', toggle);
+            item.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggle();
+              }
+            });
+
+            container.appendChild(item);
+          });
+
+          if (badge) {
+            badge.textContent = `${doneCount}/${pillarRules.length}`;
+            badge.classList.toggle('done', doneCount === pillarRules.length);
+          }
+        });
+      }
+
+      function renderHeatmap() {
+        const grid = document.getElementById('heatmap-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        for (let i = 1; i <= TOTAL_DAYS; i++) {
+          const done = countCheckedForDay(i);
+          const dayData = getDayData(i);
+          const hasJournal = Boolean(dayData.journal && dayData.journal.trim().length > 0);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = String(i);
+          btn.title = `Day ${i}: ${done}/${RULES.length} rules`;
+
+          let cls = 'tile';
+          if (done === RULES.length) cls += ' complete';
+          else if (done > 0) cls += ' partial';
+          if (i === state.currentDay) cls += ' selected';
+          if (hasJournal) cls += ' has-journal';
+          btn.className = cls;
+
+          btn.addEventListener('click', () => {
+            state.currentDay = i;
+            saveState();
+            renderAll();
+          });
+
+          grid.appendChild(btn);
+        }
+      }
+
+      function renderJournal() {
+        const day = state.currentDay;
+        const dayData = getDayData(day);
+        const input = document.getElementById('journal-input');
+        const sub = document.getElementById('journal-sub');
+        const wordEl = document.getElementById('word-count');
+        const markBtn = document.getElementById('mark-journal-btn');
+
+        if (sub) sub.textContent = `Day ${day} reflections, wins, and energy check`;
+        if (input && input.value !== (dayData.journal || '')) {
+          input.value = dayData.journal || '';
+        }
+
+        const text = (dayData.journal || '').trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        if (wordEl) wordEl.textContent = `${words} ${words === 1 ? 'word' : 'words'} • Auto-saved`;
+
+        if (markBtn) {
+          const isDone = Boolean(dayData.checks.journal);
+          markBtn.textContent = isDone ? 'Journal Rule Checked' : 'Mark Journal Done';
+        }
+      }
+
+      function renderAll() {
+        renderHeaderAndStats();
+        renderRules();
+        renderHeatmap();
+        renderJournal();
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise((resolve, reject) => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try {
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            resolve();
+          } catch (err) {
+            document.body.removeChild(ta);
+            reject(err);
+          }
+        });
+      }
+
+      function bindEvents() {
+        const prevBtn = document.getElementById('prev-day-btn');
+        const nextBtn = document.getElementById('next-day-btn');
+        const select = document.getElementById('day-select');
+        const todayBtn = document.getElementById('today-btn');
+        const checkAllBtn = document.getElementById('check-all-btn');
+        const journalInput = document.getElementById('journal-input');
+        const markJournalBtn = document.getElementById('mark-journal-btn');
+        const openArchiveBtn = document.getElementById('open-archive-btn');
+        const closeArchiveBtn = document.getElementById('close-archive-btn');
+        const archiveModal = document.getElementById('archive-modal');
+        const copyAppLinkBtn = document.getElementById('copy-app-link-btn');
+        const exportJsonBtn = document.getElementById('export-json-btn');
+        const exportCsvBtn = document.getElementById('export-csv-btn');
+        const importJsonBtn = document.getElementById('import-json-btn');
+        const importFileInput = document.getElementById('import-file-input');
+        const resetDayBtn = document.getElementById('reset-day-btn');
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            if (state.currentDay > 1) {
+              state.currentDay--;
+              saveState();
+              renderAll();
+            }
+          });
+        }
+
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            if (state.currentDay < TOTAL_DAYS) {
+              state.currentDay++;
+              saveState();
+              renderAll();
+            }
+          });
+        }
+
+        if (select) {
+          select.addEventListener('change', (e) => {
+            state.currentDay = Number(e.target.value) || 1;
+            saveState();
+            renderAll();
+          });
+        }
+
+        if (todayBtn) {
+          todayBtn.addEventListener('click', () => {
+            state.currentDay = Number(todayBtn.dataset.targetDay) || 1;
+            saveState();
+            renderAll();
+          });
+        }
+
+        if (checkAllBtn) {
+          checkAllBtn.addEventListener('click', () => {
+            const dayData = getDayData(state.currentDay);
+            const allDone = countCheckedForDay(state.currentDay) === RULES.length;
+            RULES.forEach((r) => {
+              dayData.checks[r.id] = !allDone;
+            });
+            saveState();
+            renderAll();
+            showToast(!allDone ? `All 13 rules checked for Day ${state.currentDay}` : `Cleared Day ${state.currentDay} checklist`);
+          });
+        }
+
+        if (journalInput) {
+          journalInput.addEventListener('input', () => {
+            const dayData = getDayData(state.currentDay);
+            dayData.journal = journalInput.value;
+            saveState();
+            renderJournal();
+            renderHeatmap();
+          });
+        }
+
+        document.querySelectorAll('.prompt-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            if (!journalInput) return;
+            const promptText = chip.getAttribute('data-prompt') || '';
+            const prefix = journalInput.value && !journalInput.value.endsWith('\n') ? '\n' : '';
+            journalInput.value += prefix + promptText;
+            journalInput.focus();
+            const dayData = getDayData(state.currentDay);
+            dayData.journal = journalInput.value;
+            saveState();
+            renderJournal();
+            renderHeatmap();
+          });
+        });
+
+        if (markJournalBtn) {
+          markJournalBtn.addEventListener('click', () => {
+            const dayData = getDayData(state.currentDay);
+            dayData.checks.journal = true;
+            saveState();
+            renderAll();
+            showToast(`Journal rule marked complete for Day ${state.currentDay}`);
+          });
+        }
+
+        if (openArchiveBtn && archiveModal) {
+          openArchiveBtn.addEventListener('click', () => {
+            const list = document.getElementById('archive-list');
+            if (list) {
+              list.innerHTML = '';
+              let found = 0;
+              for (let i = 1; i <= TOTAL_DAYS; i++) {
+                const entry = (getDayData(i).journal || '').trim();
+                if (entry) {
+                  found++;
+                  const item = document.createElement('div');
+                  item.className = 'archive-item';
+                  item.innerHTML = `
+                    <div class="archive-meta">Day ${i} &bull; ${formatDateForDay(i)}</div>
+                    <div class="archive-text"></div>
+                  `;
+                  item.querySelector('.archive-text').textContent = entry;
+                  item.addEventListener('click', () => {
+                    state.currentDay = i;
+                    saveState();
+                    renderAll();
+                    archiveModal.classList.remove('open');
+                  });
+                  list.appendChild(item);
+                }
+              }
+              if (found === 0) {
+                list.innerHTML = '<p class="card-sub">No journal entries written yet. Start writing on any day to build your archive.</p>';
+              }
+            }
+            archiveModal.classList.add('open');
+          });
+        }
+
+        if (closeArchiveBtn && archiveModal) {
+          closeArchiveBtn.addEventListener('click', () => {
+            archiveModal.classList.remove('open');
+          });
+          archiveModal.addEventListener('click', (e) => {
+            if (e.target === archiveModal) archiveModal.classList.remove('open');
+          });
+        }
+
+        if (copyAppLinkBtn) {
+          copyAppLinkBtn.addEventListener('click', () => {
+            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const dataUrl = 'data:text/html;charset=utf-8,' + encodeURIComponent(fullHtml);
+            copyToClipboard(dataUrl)
+              .then(() => {
+                showToast('Copied! Open Safari, paste in address bar & Add to Home Screen');
+              })
+              .catch(() => {
+                showToast('Could not copy automatically');
+              });
+          });
+        }
+
+        if (exportJsonBtn) {
+          exportJsonBtn.addEventListener('click', () => {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'jacquie-75-medium-backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup JSON downloaded');
+          });
+        }
+
+        if (exportCsvBtn) {
+          exportCsvBtn.addEventListener('click', () => {
+            const headers = ['Day', 'Date', 'CompletedCount', ...RULES.map((r) => r.id), 'Journal'];
+            const rows = [headers.join(',')];
+            for (let i = 1; i <= TOTAL_DAYS; i++) {
+              const d = getDayData(i);
+              const vals = [
+                i,
+                `"${formatDateForDay(i)}"`,
+                countCheckedForDay(i),
+                ...RULES.map((r) => (d.checks[r.id] ? '1' : '0')),
+                `"${(d.journal || '').replace(/"/g, '""')}"`
+              ];
+              rows.push(vals.join(','));
+            }
+            const blob = new Blob([rows.join('\n')], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'jacquie-75-medium-log.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('CSV log downloaded');
+          });
+        }
+
+        if (importJsonBtn && importFileInput) {
+          importJsonBtn.addEventListener('click', () => importFileInput.click());
+          importFileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              try {
+                const parsed = JSON.parse(String(reader.result));
+                if (parsed && parsed.days) {
+                  state.currentDay = Math.min(TOTAL_DAYS, Math.max(1, Number(parsed.currentDay) || 1));
+                  state.days = parsed.days;
+                  saveState();
+                  renderAll();
+                  showToast('Progress restored from backup');
+                }
+              } catch (err) {
+                showToast('Invalid backup file');
+              }
+            };
+            reader.readAsText(file);
+            importFileInput.value = '';
+          });
+        }
+
+        if (resetDayBtn) {
+          resetDayBtn.addEventListener('click', () => {
+            state.days[state.currentDay] = getEmptyDay();
+            saveState();
+            renderAll();
+            showToast(`Day ${state.currentDay} cleared`);
+          });
+        }
+      }
+
+      function initApp() {
+        loadState();
+        initDaySelector();
+        bindEvents();
+        renderAll();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
